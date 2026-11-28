@@ -1,6 +1,7 @@
 import streamlit as st
 from pypdf import PdfReader
 import re
+from io import BytesIO
 
 st.set_page_config(page_title="Smart ICD-10-TM Finder", page_icon="🔎", layout="wide")
 
@@ -25,7 +26,7 @@ with st.sidebar:
 
 @st.cache_data(show_spinner=False)
 def extract_pdf(file_bytes, filename):
-    reader = PdfReader(file_bytes)
+    reader = PdfReader(BytesIO(file_bytes))
     pages = []
     for page_no, page in enumerate(reader.pages, start=1):
         try:
